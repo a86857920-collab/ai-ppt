@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>مولد بوربوينت</title>
+</head>
+<body style="text-align:center">
+
+<h2>مولد بوربوينت</h2>
+
+<input id="idea" placeholder="اكتب الفكرة"><br><br>
+<input id="slides" type="number" value="5"><br><br>
+
+<button onclick="generate()">إنشاء</button>
+
+<script>
+async function generate() {
+  let idea = document.getElementById("idea").value;
+  let slides = document.getElementById("slides").value;
+
+  let res = await fetch("http://localhost:3000/generate", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ idea, slides })
+  });
+
+  let data = await res.json();
+  alert(data.text);
+}
+</script>
+
+</body>
+</html>
